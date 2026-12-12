@@ -1,8 +1,14 @@
-# Project bootstrap
+# Set up a research or teaching project
 
-`MiguelRodo/projects` is the **cross-system bootstrapper for a project**. Use it when a research or lecturing project is new, only partly set up, or needs an audit against the standard project shape.
+Use this repository’s `project-bootstrap` skill to set up, resume or audit a
+project across Drive, GitHub, your registry and ChatGPT.
 
-It is not the day-to-day task manager and it is not the implementation home for GitHub Project semantics or the local agent launcher.
+**Already have a repository and only want to manage GitHub issues?** Start
+with the [github-projects skill](https://github.com/MiguelRodo/github-projects-skill).
+Its optional [projects command](https://github.com/MiguelRodo/github-projects-skill/blob/main/docs/cli.md)
+comes from that repository, despite sharing this repository’s name.
+Use [pj](https://github.com/MiguelRodo/pj) if you also want to launch an agent
+in your local planning workspace.
 
 ## What this repository does
 
