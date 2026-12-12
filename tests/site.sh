@@ -111,12 +111,15 @@ for required in (
     "github-projects",
     "MiguelRodo/pj",
     "pj --update-skill",
-    "setupmjr project --pj",
+    "setupmjr install --pj",
+    "pj --show-default",
 ):
     if required not in public_text:
         errors.append(f"public site is missing final ecosystem reference: {required}")
 
 for forbidden in (
+    "setupmjr project --pj",
+    "It does not change issues or Project fields.",
     "/home/mrodo",
     "ghp_",
     "github_pat_",

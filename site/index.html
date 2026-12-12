@@ -46,20 +46,15 @@
       <section class="hero" id="top">
         <div class="shell hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Cross-system project lifecycle</p>
-            <h1>Set up the whole project. Keep each system in its lane.</h1>
+            <p class="eyebrow">Research and teaching</p>
+            <h1>Set up a project or manage its issues.</h1>
             <p class="hero-lede">
-              <code>projects</code> is the front door for a research or teaching
-              project across Drive, GitHub, the project registry and a ChatGPT
-              Project hand-off. Its <code>project-bootstrap</code> skill follows
-              one checked setup procedure and can resume or audit an existing
-              arrangement.
+              Starting a new project? Use <code>project-bootstrap</code> to connect
+              Drive, GitHub, your project registry and a ChatGPT workspace.
             </p>
             <p class="hero-follow">
-              Ongoing GitHub administration belongs to the standalone
-              <code>github-projects</code> skill and optional <code>projects</code>
-              CLI. Local agent launching belongs to the standalone
-              <code>pj</code> tool.
+              Already have a repository? <a href="#github-setup">Add the GitHub skill</a>
+              to manage issues with your usual agent. You can skip the wider setup.
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href="#start">Set up a project</a>
@@ -104,23 +99,21 @@
       <section class="section section-map" id="how-it-fits">
         <div class="shell">
           <div class="section-heading narrow">
-            <p class="eyebrow">Clear ownership boundaries</p>
-            <h2>The split is deliberate.</h2>
+            <p class="eyebrow">Choosing a tool</p>
+            <h2>Which “projects” do you need?</h2>
             <p>
-              <code>projects</code> coordinates the cross-system project lifecycle.
-              <code>github-projects-skill</code> independently owns reusable GitHub
-              issue and Project administration, the <code>.projects</code> contract
-              model and the optional <code>projects</code> Go CLI. <code>pj</code>
-              is a separate local agent launcher and maintenance tool in
-              <code>MiguelRodo/pj</code>. <code>setupmjr</code> may install or
-              configure these tools, but does not own their implementations.
+              <code>MiguelRodo/projects</code> is the repository for project setup.
+              The <a href="#projects-cli"><code>projects</code> command</a> comes from
+              <code>github-projects-skill</code>. It can validate a repository’s
+              settings or preview an issue change. Both work without the
+              <a href="#operator-install"><code>pj</code> launcher</a>.
             </p>
           </div>
 
           <div class="system-map" aria-label="How projects and github-projects-skill work together">
             <article class="map-card map-card-primary">
               <p class="map-number">01</p>
-              <h3>projects</h3>
+              <h3>project-bootstrap</h3>
               <p>Starts the wider project and checks that the pieces agree.</p>
               <a href="https://github.com/MiguelRodo/projects">
                 Open the repository <span aria-hidden="true">↗</span>
@@ -148,7 +141,7 @@
 
             <article class="map-card map-card-accent">
               <p class="map-number">03</p>
-              <h3>github-projects-skill</h3>
+              <h3>github-projects</h3>
               <p>Turns short requests into checked GitHub reads and narrow writes.</p>
               <a href="https://github.com/MiguelRodo/github-projects-skill">
                 Open the repository <span aria-hidden="true">↗</span>
@@ -208,11 +201,14 @@
               <div class="card-topline">
                 <span>Existing repository</span>
               </div>
-              <h3>Add the GitHub workflow</h3>
+              <h3 id="github-setup">Manage GitHub issues</h3>
               <p>
-                Install <code>github-projects</code> in the repository. The
-                initialiser discovers the live Project and writes the local
-                contract. It does not change issues or Project fields.
+                Check <code>gh skill install --help</code> first.
+                The first command installs the skill in this checkout. The second
+                starts guided setup and writes <code>.projects/project.md</code>.
+                With the optional <code>projects</code> CLI, setup can also update
+                live Project fields and the Backlog view. Skip the second command
+                if you only want the skill.
               </p>
               <div class="code-block code-block-dark">
                 <div class="code-heading">
@@ -232,15 +228,12 @@ bash .agents/skills/github-projects/scripts/init-project.sh</code></pre>
           <aside class="operator-strip">
             <div>
               <p class="eyebrow">Working locally</p>
-              <h3><code>pj</code> is standalone too.</h3>
+              <h3>Launch an agent with <code>pj</code></h3>
               <p>
-                <code>MiguelRodo/pj</code> owns the launcher, installer and local
-                maintenance workflow for Codex, GitHub Copilot CLI and Google
-                Antigravity. Install it directly or let <code>setupmjr</code>
-                invoke its canonical installer. Refresh the managed
-                <code>github-projects</code> skill with
-                <code>pj --update-skill</code>; the older
-                <code>pj-update-skills</code> command is only a compatibility shim.
+                Use this optional launcher to start Codex, Copilot or Antigravity
+                in <code>~/planning</code>. The installer adds managed guidance to
+                your home and workspace. Check the selected agent without starting
+                a session, then run <code>pj</code> when ready.
               </p>
             </div>
             <div class="operator-command">
@@ -248,8 +241,8 @@ bash .agents/skills/github-projects/scripts/init-project.sh</code></pre>
                 <span>Terminal</span>
                 <button type="button" data-copy-target="operator-install">Copy</button>
               </div>
-              <pre id="operator-install"><code>setupmjr project --pj
-pj --update-skill</code></pre>
+              <pre id="operator-install"><code>setupmjr install --pj
+pj --show-default</code></pre>
             </div>
             <a class="button button-light" href="https://github.com/MiguelRodo/pj">
               Open the operator guide
@@ -474,7 +467,7 @@ pj --update-skill</code></pre>
                     <span>Terminal, in your chosen parent directory</span>
                     <button type="button" data-copy-target="queue-install">Copy</button>
                   </div>
-                  <pre id="queue-install"><code>setupmjr project --pj
+                  <pre id="queue-install"><code>setupmjr install --pj
 gh auth status
 pj --show-default</code></pre>
                 </div>
@@ -560,9 +553,8 @@ pj --show-default</code></pre>
             <p class="eyebrow">The optional Go CLI</p>
             <h2>See the plan before anything changes.</h2>
             <p>
-              The <code>projects</code> command covers the GitHub sequences that
-              benefit from one maintained implementation. It validates the local
-              contract first. Mutation commands show a plan unless you add
+              In a configured repository, run <code>projects contract validate --root .</code>
+              to check the local settings without editing GitHub. Mutation commands show a plan unless you add
               <code>--apply</code>.
             </p>
 
